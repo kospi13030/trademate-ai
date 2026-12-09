@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model CostTable {
+  id        String   @id @default(cuid())
+  type      String
+  name      String
+  kva       Int
+  wind      String
+  cfg       String   @default("")
+  items     String // JSON: CostItem[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Quote {
+  no        String   @id
+  buyer     String
+  contact   String   @default("")
+  country   String   @default("")
+  product   String
+  desc      String // JSON: string[]
+  qty       Int
+  unit      Float
+  total     Float
+  incoterm  String
+  payment   String
+  delivery  String
+  validity  Int
+  exported  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
